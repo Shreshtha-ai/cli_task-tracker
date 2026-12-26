@@ -1,10 +1,11 @@
 import { loadTasks, saveTasks } from "./storage.js";
+import { logError, logSuccess, printTaskTable } from "./format.js";
 const VALID_FILTERS = ["done", "todo", "in-progress", "not-done"];
 
 function parseTaskId(rawId) {
   const id = Number(rawId);
   if (!rawId || !Number.isInteger(id) || id <= 0) {
-    console.error("Error: Please provide a valid positive numeric task ID.");
+    logError("Error: Please provide a valid positive numeric task ID.");
     process.exit(1);
   }
   return id;
@@ -13,7 +14,7 @@ function parseTaskId(rawId) {
 function findTaskorExit(tasks,id){
     const task = tasks.find((t)=>t.id ===id); 
     if(!task){
-        console.error(`Error: task with ID ${id} not found`);
+        logError(`Error: task with ID ${id} not found`);
         process.exit(1);
     }
     return task;
@@ -22,7 +23,7 @@ function findTaskorExit(tasks,id){
 
 function addTask(description){
     if(!description || !description.trim()){
-        console.error("Error: task description cannot be empty");
+        logError("Error: task description cannot be empty");
         process.exit(1);
     }
     const tasks = loadTasks();
@@ -40,7 +41,7 @@ function addTask(description){
 
     tasks.push(newTask);
     saveTasks(tasks);
-    console.log(`Task added successfully (ID: ${newTask.id})`);
+    logSuccess(`Task added successfully (ID: ${newTask.id})`);
 
 }
 
@@ -68,7 +69,7 @@ function deleteTask(task_id){
     const index = tasks.findIndex((t) => t.id === id);
 
     if (index === -1) {
-    console.error(`Error: Task with ID ${id} not found.`);
+    logError(`Error: Task with ID ${id} not found.`);
     process.exit(1);
   }
 
@@ -91,7 +92,7 @@ function markTask(task_id,status){
 
 function listTasks(filter){
     if (filter && !VALID_FILTERS.includes(filter)) {
-    console.error(
+    logError(
       `Error: Invalid filter "${filter}". Allowed: ${VALID_FILTERS.join(", ")}`
     );
     process.exit(1);
@@ -111,9 +112,7 @@ function listTasks(filter){
     return;
   }
 
-  for (const task of filtered) {
-    console.log(`[${task.id}] (${task.status}) ${task.description}`);
-  }
+  printTaskTable(filtered);
 }
 
 export {listTasks,addTask,markTask,deleteTask,updateTask};
