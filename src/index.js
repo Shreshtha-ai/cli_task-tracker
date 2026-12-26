@@ -1,7 +1,13 @@
 const [command, ...args] = process.argv.slice(2);
 
 function printHelp(){
-    console.log(''.trim())
+    console.log(`Usage:
+  task-cli add "<description>"
+  task-cli update <id> "<new description>"
+  task-cli delete <id>
+  task-cli mark-in-progress <id>
+  task-cli mark-done <id>
+  task-cli list [done | todo | in-progress | not-done]`.trim());
 }
 
 switch (command) {
