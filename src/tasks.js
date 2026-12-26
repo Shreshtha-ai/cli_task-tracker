@@ -76,3 +76,14 @@ function deleteTask(task_id){
   console.log(`Task ${id} deleted successfully.`);
 }
 
+function markToddo(task_id,status){
+    const id = parseTaskId(task_id);
+    const tasks = loadTasks();
+
+    const task = findTaskorExit(tasks,id);
+    task.status = status
+    task.updatedAt  = new Date().toISOString();
+
+    saveTasks(tasks);
+  console.log(`Task ${id} marked as ${status}.`);
+}
