@@ -1,4 +1,5 @@
 import { loadTasks, saveTasks } from "./storage.js";
+const VALID_FILTERS = ["done", "todo", "in-progress", "not-done"];
 
 function parseTaskId(rawId) {
   const id = Number(rawId);
@@ -56,7 +57,7 @@ function updateTask(task_id,description){
     task.description = description.trim();
     task.updatedAt = new Date().toISOString();
 
-    saveTasks(task);
+    saveTasks(tasks);
     console.log(`Task ${id} updated sucessfully`);
 
 }
@@ -76,7 +77,7 @@ function deleteTask(task_id){
   console.log(`Task ${id} deleted successfully.`);
 }
 
-function markToddo(task_id,status){
+function markTask(task_id,status){
     const id = parseTaskId(task_id);
     const tasks = loadTasks();
 
@@ -87,3 +88,38 @@ function markToddo(task_id,status){
     saveTasks(tasks);
   console.log(`Task ${id} marked as ${status}.`);
 }
+
+function listTasks(filter){
+    if (filter && !VALID_FILTERS.includes(filter)) {
+    console.error(
+      `Error: Invalid filter "${filter}". Allowed: ${VALID_FILTERS.join(", ")}`
+    );
+    process.exit(1);
+  }
+  const tasks = loadTasks();
+  let filtered = tasks;
+  if (filter === "not-done") {
+    filtered = tasks.filter((t) => t.status !== "done");
+  } else if (filter) {
+    filtered = tasks.filter((t) => t.status === filter);
+  }
+
+  if (filtered.length === 0) {
+    console.log(
+      filter ? `No tasks found matching "${filter}".` : "No tasks found."
+    );
+    return;
+  }
+
+  for (const task of filtered) {
+    console.log(`[${task.id}] (${task.status}) ${task.description}`);
+  }
+}
+
+export {listTasks,addTask,markTask,deleteTask,updateTask};
+
+
+
+
+
+

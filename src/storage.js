@@ -32,7 +32,7 @@ export function saveTasks(tasks){
     try{
         fs.writeFileSync(TASKS_FILE,JSON.stringify(tasks,null,2),"utf-8");
     }catch(err){
-        console.error(`error writing tasks.json: ${error.message}`);
+        console.error(`error writing tasks.json: ${err.message}`);
         process.exit(1);
     }
 }

@@ -1,5 +1,12 @@
 #!/usr/bin/env node 
 //the above line is a shebang
+import {
+  addTask,
+  updateTask,
+  deleteTask,
+  markTask,
+  listTasks,
+} from "./tasks.js";
 const [command, ...args] = process.argv.slice(2);
 
 function printHelp(){
@@ -14,45 +21,34 @@ function printHelp(){
 
 switch (command) {
   case "add": {
-    const description = args.join(" ");
-    console.log("Action: ADD | Description:", description);
-    break;
+  addTask(args.join(" "));    
+  break;
   }
-  case "update": {
-    const id = args[0];
-    const newDescription = args.slice(1).join(" ");
-    console.log("Action: UPDATE | ID:", id, "| New Description:", newDescription);
+case "update":
+    updateTask(args[0], args.slice(1).join(" "));
     break;
-    
-  }
-  case "delete":{
-    const id = args[0];
-    console.log("Action:delete | ID:",id);
-    break;
-  }
-  case "mark-in-progress": {
-    const id = args[0];
-    console.log("Action: MARK IN-PROGRESS | ID:", id);
-    break;
-  }
 
-  case "mark-done": {
-    const id = args[0];
-    console.log("Action: MARK DONE | ID:", id);
+  case "delete":
+    deleteTask(args[0]);
     break;
-  }
 
-  case "list": {
-    const filter = args[0] || "all";
-    console.log("Action: LIST | Filter:", filter);
+  case "mark-in-progress":
+    markTask(args[0], "in-progress");
     break;
-  }
+
+  case "mark-done":
+    markTask(args[0], "done");
+    break;
+
+  case "list":
+    listTasks(args[0]);
+    break;
 
   case "help":
   case "--help":
   case "-h":
   case undefined:
-    printhelp();
+    printHelp();
     break;
 
   default:
