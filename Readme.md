@@ -106,7 +106,7 @@ Running any command automatically creates `tasks.json` in your current working d
 ]
 ```
 
-## Project Architecture & How to Replicate It
+## Project Architecture
 
 The codebase is split into four single-responsibility modules so CLI routing, business logic, persistence, and presentation stay decoupled:
 
