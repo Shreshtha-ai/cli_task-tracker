@@ -42,7 +42,7 @@ Most modern CLI tools rely heavily on external packages like `commander`, `yargs
 
 1. Clone the repository:
    ```bash
-   git clone [https://github.com/](https://github.com/)<your-username>/cli_task-tracker.git
+   git clone [https://github.com/Shreshtha-ai/cli_task-tracker.git](https://github.com/Shreshtha-ai/cli_task-tracker.git)
    cd cli_task-tracker
    ```
 
