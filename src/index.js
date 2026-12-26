@@ -1,3 +1,5 @@
+#!/usr/bin/env node 
+//the above line is a shebang
 const [command, ...args] = process.argv.slice(2);
 
 function printHelp(){
